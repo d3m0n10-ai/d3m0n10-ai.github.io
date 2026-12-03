@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carlos González Aja · CV interactivo</title>
+<style>
+:root{--bg:#0a0e14;--p:#111823;--p2:#1c2736;--g:#00ff9c;--c:#22d3ee;--r:#ff3860;--a:#ffbd2e;--t:#d7e0ea;--m:#8b98a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+canvas#mx{position:fixed;inset:0;z-index:0;opacity:.18}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:auto;padding:24px}
+a{color:var(--g);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:1px solid var(--g);border-radius:12px;background:rgba(5,8,12,.85);padding:22px;box-shadow:0 0 28px rgba(0,255,156,.15)}
+.logo{width:96px;height:96px;border:3px solid var(--g);display:grid;place-items:center;font:700 38px monospace;color:var(--g);background:#05080c;position:relative}
+.logo small{position:absolute;bottom:4px;font-size:10px}
+h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:1px;color:#fff}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tag{color:var(--g)}.sub{color:var(--c)}
+.badge{margin-left:auto;border:1px solid var(--g);border-radius:20px;padding:4px 12px;font:600 12px monospace;color:var(--g)}
+.badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:8px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;margin:18px 0;padding:10px;background:rgba(10,14,20,.92);backdrop-filter:blur(6px);border:1px solid var(--p2);border-radius:10px}
+nav button,.chip{background:var(--p);color:var(--t);border:1px solid var(--p2);border-radius:8px;padding:7px 14px;cursor:pointer;font:600 13px monospace;transition:.2s}
+nav button:hover,.chip:hover{border-color:var(--g);color:var(--g)}
+nav button.on,.chip.on{background:var(--g);color:#000;border-color:var(--g)}
+nav .sp{flex:1}
+section{display:none;animation:in .35s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font:700 15px monospace;color:var(--g);letter-spacing:1px;border-left:4px solid var(--g);padding-left:10px;margin:22px 0 14px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--p);border:1px solid var(--p2);border-radius:10px;padding:16px;transition:.25s}
+.card:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 6px 22px rgba(0,255,156,.12)}
+.card.dim{opacity:.18;filter:grayscale(1)}
+.card h3{margin:0 0 6px;font-size:16px;color:#fff}.card p{margin:0;color:var(--m);font-size:13.5px}
+.k{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.k span{font:11px monospace;border:1px solid var(--g);color:var(--g);border-radius:4px;padding:1px 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}nav .sp{display:none}}
+.mode{border-top:3px solid;text-align:center;padding:18px}
+.car{width:100%;max-width:260px;margin:10px auto;display:block}
+.term{background:#05080c;border:1px solid var(--g);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Consolas,monospace;height:360px;overflow:auto}
+.term .o{white-space:pre-wrap;color:var(--t)}.term .cmd{color:var(--g)}
+.term input{background:none;border:0;outline:0;color:var(--g);font:inherit;width:70%}
+.tl{border-left:2px solid var(--g);margin-left:6px;padding-left:18px}
+.tl .it{position:relative;margin-bottom:18px}.tl .it:before{content:"";position:absolute;left:-26px;top:5px;width:10px;height:10px;background:var(--g);border-radius:50%}
+footer{text-align:center;color:var(--m);font:12px monospace;margin:30px 0 10px}
+.btns a,.btns button{display:inline-block;margin:4px 6px 4px 0;background:var(--p);border:1px solid var(--g);color:var(--g);padding:9px 16px;border-radius:8px;font:600 13px monospace;cursor:pointer}
+.btns a:hover,.btns button:hover{background:var(--g);color:#000;text-decoration:none}
+@media print{canvas,nav,.term,.noprint,.btns{display:none!important}section{display:block!important}body{background:#fff;color:#000}.card,header{background:#fff;color:#000;border-color:#999;box-shadow:none}.card h3,h1{color:#000}.card.dim{opacity:1;filter:none}}
+</style></head><body>
+<canvas id="mx"></canvas>
+<div class="wrap">
+<header>
+ <div class="logo">&gt;_<small>D3M0N10</small></div>
+ <div><h1>CARLOS GONZÁLEZ AJA</h1>
+ <div class="mono tag">☠ CIBERSEGURIDAD · INFRAESTRUCTURA LINUX · ETHICAL HACKING</div>
+ <div class="mono sub" id="type"></div></div>
+ <div class="badge">OPEN TO WORK</div>
+</header>
+<nav id="nav">
+ <button data-t="perfil" class="on">PERFIL</button><button data-t="proy">PROYECTOS</button><button data-t="skills">SKILLS</button>
+ <button data-t="auto">AUTO-HACK</button><button data-t="edu">FORMACIÓN</button><button data-t="term">&gt;_ TERMINAL</button><button data-t="cont">CONTACTO</button>
+ <span class="sp"></span><button onclick="window.print()" class="noprint">⬇ PDF</button>
+</nav>
+<section id="perfil" class="on">
+ <h2>Perfil</h2>
+ <div class="card"><p style="color:var(--t);font-size:15px">Ingeniero en ciberseguridad especializado en infraestructura Linux y despliegue de laboratorios de ethical hacking. Construyo y opero sistemas de punta a punta: desde el kernel de un Gentoo compilado a mano hasta una IA privada, un foro con IPS/IDS y acceso remoto cifrado. Perfil hands-on: pruebo, analizo, itero y dejo servicios estables. Busco proyectos de automatización y seguridad de alta exigencia.</p></div>
+ <h2>Modo de operación</h2>
+ <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="card mode" style="border-color:var(--c)"><h3 style="color:var(--c)">◈ DEFENDER</h3><p>IDS/IPS, SIEM, hardening</p></div>
+  <div class="card mode" style="border-color:var(--r)"><h3 style="color:var(--r)">☠ ATACAR</h3><p>Lab, pentest y OSINT</p></div>
+  <div class="card mode" style="border-color:var(--g)"><h3 style="color:var(--g)">⚙ AUTOMATIZAR</h3><p>Bash, servicios, deploy</p></div>
+ </div>
+ <h2>Qué aporto</h2>
+ <div class="two"><div class="card">✔ Hardening y administración Linux<br>✔ Detección: IDS/IPS, SIEM, CTI<br>✔ OSINT y mentalidad red team</div>
+ <div class="card">✔ Redes seguras, VPN y acceso remoto<br>✔ Automatización con Bash<br>✔ IA local y servicios en producción</div></div>
+</section>
+<section id="proy">
+ <h2>Proyectos insignia · filtra por tecnología</h2>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="pg"></div>
+</section>
+<section id="skills">
+ <h2>Stack</h2>
+ <div class="grid" id="sk"></div>
+ <h2>Idiomas y foco</h2>
+ <div class="two"><div class="card">Español · nativo<br>Inglés · [nivel]<br>Ruso · en aprendizaje</div>
+ <div class="card">▸ Red team y ethical hacking<br>▸ Internals del SO y bare-metal<br>▸ Compiladores<br>▸ HPC y computación GPU</div></div>
+</section>
+<section id="auto">
+ <h2>Auto-Hack · Diagnóstico de vehículos por consola</h2>
+ <div class="card"><svg class="car" viewBox="-30 0 130 40"><g transform="translate(0,40) scale(1,-1)">
+ <g stroke="#0b8f5c" stroke-width="1"><line x1="-24" y1="20" x2="-3" y2="20"/><line x1="-18" y1="15" x2="-2" y2="15"/><line x1="-14" y1="10" x2="-4" y2="10"/></g>
+ <path d="M2 8C1 12 3 14 10 15C22 17 28 19 36 25C42 29 60 29 68 23C76 19 84 18 88 14C90 10 89 7 86 6Z" fill="#00ff9c"/>
+ <path d="M38 22L40 25L52 26L52 17L30 17Z M55 26L62 26L70 20L55 17Z" fill="#05080c"/>
+ <rect x="1" y="10" width="4" height="2" fill="#22d3ee"/><rect x="85" y="11" width="4" height="2" fill="#ff3860"/>
+ <circle cx="22" cy="7" r="9" fill="#05080c"/><circle cx="22" cy="7" r="7" fill="#1c2736" stroke="#00ff9c"/><circle cx="68" cy="7" r="9" fill="#05080c"/><circle cx="68" cy="7" r="7" fill="#1c2736" stroke="#00ff9c"/></g></svg>
+ <p style="color:var(--t)">Diagnóstico de vehículos por consola: bus CAN, ECU y OBD-II desde Linux con SocketCAN, SavvyCAN y Wireshark, sobre mi estación Gentoo "ghost".</p>
+ <div class="k"><span>CAN bus</span><span>SocketCAN</span><span>ECU</span><span>OBD-II</span><span>SavvyCAN</span><span>Wireshark</span></div></div>
+</section>
+<section id="edu">
+ <h2>Formación</h2>
+ <div class="tl">
+  <div class="it"><b>IFCT114PO Linux · Global Knowledge Spain</b><br><span class="mono" style="color:var(--m)">Madrid · 06–16 julio 2026 · 40 h · APTO</span><p style="color:var(--m);margin:4px 0">Shell, permisos, procesos, usuarios, redes, DHCP, SSH, DNS, firewall, proxy, servidor web, NFS y Samba.</p></div>
+  <div class="it"><b>Formación autodidacta</b><p style="color:var(--m);margin:4px 0">Ciberseguridad, HPC, sistemas operativos e ingeniería de software.</p></div>
+  <div class="it"><b>Certificaciones objetivo</b><p style="color:var(--m);margin:4px 0">[eJPT · Security+ · LPIC: indica las que tengas]</p></div>
+ </div>
+</section>
+<section id="term">
+ <h2>Terminal · prueba <span class="mono">help</span></h2>
+ <div class="term" id="tm" onclick="document.getElementById('in').focus()"><div class="o">Bienvenido. Escribe "help" para ver comandos.</div>
+ <div id="pr"><span class="cmd">visitor@cv:~$ </span><input id="in" autocomplete="off" spellcheck="false"></div></div>
+</section>
+<section id="cont">
+ <h2>Contacto</h2>
+ <div class="card btns">
+  <a href="https://www.linkedin.com/in/d3m0n10/" target="_blank" rel="noopener">in LinkedIn</a>
+  <a href="https://darknetrp.net/" target="_blank" rel="noopener">◎ darknetrp.net</a>
+  <button onclick="window.print()">⬇ Guardar como PDF</button>
+  <p class="mono" style="color:var(--m)">⌖ Torrelavega, Cantabria</p>
+ </div>
+</section>
+<footer>$ ./hire_me.sh --role security --status available ⚡</footer>
+</div>
+<script>
+const P=[
+{t:"DarkNet-RP · darknetrp.net",d:"Comunidad roleplay GTA con foro Discourse, blog propio y sistema de soporte con gestión de casos y notificaciones. Protegida con IPS/IDS Suricata (servicio dnrp-ips sobre OpenRC).",k:["Suricata","OpenRC","Discourse"]},
+{t:"Strata · IA propia y privada",d:"Núcleo de IA del ecosistema web sobre hardware propio (Gentoo, NVMe, GPUs locales, Open WebUI), con búsqueda local integrada y acceso remoto privado por Tailscale Serve.",k:["IA local","Gentoo","Tailscale","GPU"]},
+{t:"Homelab híbrido servidor/estación",d:"Gentoo y Arch Linux, Docker y mini PC Beelink. Acceso remoto con Tailscale en modo userspace y endpoints HTTPS solo para la tailnet.",k:["Gentoo","Arch","Docker","Tailscale"]},
+{t:"Stack de seguridad y CTI",d:"Suricata, Zeek, nftables y CrowdSec sobre Arch. Reconocimiento y auditoría con Nmap y Nuclei, y arquitectura de inteligencia de amenazas.",k:["Suricata","Zeek","nftables","CrowdSec","Nmap","Nuclei"]},
+{t:"Laboratorio de ethical hacking",d:"Entorno aislado de ataque y defensa: Kali, Metasploit, Burp, Wazuh, pfSense y Proxmox, con monitorización de red.",k:["Kali","Metasploit","Burp","Wazuh","pfSense","Proxmox"]},
+{t:"Gentoo desde cero",d:"Compilación y optimización de kernel (TUN, red), gestión de arranque y servicios con OpenRC.",k:["Gentoo","OpenRC","Kernel"]},
+{t:"Auto-Hack · CAN/ECU",d:"Diagnóstico de vehículos por consola desde Linux con SocketCAN, SavvyCAN y Wireshark.",k:["CAN bus","ECU","Wireshark"]}];
+const S={"Sistemas":["Gentoo","Arch Linux","OpenRC","Bash","Docker","Proxmox","Tailscale"],"Seguridad":["Kali","Suricata","Wazuh","Zeek","CrowdSec","nftables","pfSense","Nmap","Nuclei","Metasploit","Burp","OSINT","CTI"],"IA & HPC":["LLM local","Open WebUI","GPU","NVMe","Strata","HPC"],"Automoción":["CAN bus","SocketCAN","ECU","OBD-II","SavvyCAN"]};
+const $=s=>document.querySelector(s);
+const pg=$("#pg"),chips=$("#chips");
+P.forEach(p=>{const e=document.createElement("div");e.className="card";e.innerHTML="<h3>⚡ "+p.t+"</h3><p>"+p.d+"</p><div class='k'>"+p.k.map(x=>"<span>"+x+"</span>").join("")+"</div>";p.e=e;pg.appendChild(e)});
+const all=[...new Set(P.flatMap(p=>p.k))].sort();let act=null;
+["TODOS",...all].forEach(k=>{const b=document.createElement("button");b.className="chip"+(k=="TODOS"?" on":"");b.textContent=k;b.onclick=()=>{act=k=="TODOS"?null:k;chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c==b));P.forEach(p=>p.e.classList.toggle("dim",!!act&&!p.k.includes(act)))};chips.appendChild(b)});
+const sk=$("#sk");for(const g in S){const e=document.createElement("div");e.className="card";e.innerHTML="<h3>"+g+"</h3><div class='k'>"+S[g].map(x=>"<span>"+x+"</span>").join("")+"</div>";sk.appendChild(e)}
+document.querySelectorAll("#nav button[data-t]").forEach(b=>b.onclick=()=>{document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));$("#"+b.dataset.t).classList.add("on");document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(b.dataset.t=="term")$("#in").focus()});
+const txt="root@torrelavega:~# whoami → builder / hacker / sysadmin";let i=0;(function ty(){$("#type").textContent=txt.slice(0,i++)+"▌";if(i<=txt.length)setTimeout(ty,45);else $("#type").textContent=txt})();
+const tm=$("#tm"),inp=$("#in"),pr=$("#pr");
+const C={help:()=>"Comandos: whoami, skills, projects, education, contact, auto, neofetch, clear, sudo",
+whoami:()=>"Carlos González Aja · ingeniero en ciberseguridad · infraestructura Linux y ethical hacking",
+skills:()=>Object.entries(S).map(([k,v])=>k+": "+v.join(", ")).join("\n"),
+projects:()=>P.map((p,n)=>(n+1)+". "+p.t).join("\n"),
+education:()=>"IFCT114PO Linux · Global Knowledge Spain · Madrid · 06-16/07/2026 · 40 h · APTO",
+contact:()=>"linkedin.com/in/d3m0n10\ndarknetrp.net",
+auto:()=>"CAN bus, ECU y OBD-II desde Linux con SocketCAN, SavvyCAN y Wireshark (estación Gentoo 'ghost')",
+neofetch:()=>"  >_   visitor@cv\n       OS: Gentoo / Arch · init: OpenRC\n       Shell: bash · VPN: Tailscale\n       IDS: Suricata · IA: local (Strata)",
+sudo:()=>"Buen intento. Este usuario no está en sudoers... este incidente será reportado ;)"};
+inp.addEventListener("keydown",e=>{if(e.key!="Enter")return;const v=inp.value.trim().toLowerCase();inp.value="";
+ if(v=="clear"){[...tm.children].filter(x=>x!=pr).forEach(x=>x.remove());return}
+ const row=document.createElement("div");row.innerHTML="<span class='cmd'>visitor@cv:~$ </span>"+v.replace(/</g,"&lt;");tm.insertBefore(row,pr);
+ const o=document.createElement("div");o.className="o";o.textContent=v?(C[v]?C[v]():"comando no encontrado: "+v+" (prueba help)"):"";tm.insertBefore(o,pr);tm.scrollTop=tm.scrollHeight});
+const cv=$("#mx"),x=cv.getContext("2d");function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;
+let dr=[];
+setInterval(()=>{const n=Math.floor(cv.width/16);while(dr.length<n)dr.push(Math.random()*cv.height/16);x.fillStyle="rgba(10,14,20,.12)";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#00ff9c";x.font="14px monospace";
+ dr.forEach((y,i)=>{x.fillText(Math.random()<.5?"0":"1",i*16,y*16);dr[i]=y*16>cv.height&&Math.random()>.975?0:y+1})},60);
+</script></body></html>
